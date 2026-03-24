@@ -28,7 +28,7 @@ const ACTIVITY_GROUPS: ActivityGroup[] = [
         iconBg: "bg-[#005dac]/10",
         title: "Apple Store Soho",
         subtitle: "Electronics • 2:45 PM",
-        amount: "- ¥ 12,400",
+        amount: "¥ 12,400",
         status: "Completed",
         statusColor: "text-[#006e1c]",
         border: true,
@@ -40,7 +40,7 @@ const ACTIVITY_GROUPS: ActivityGroup[] = [
         iconBg: "bg-[#006e1c]/10",
         title: "Uber",
         subtitle: "Transport • 11:30 AM",
-        amount: "- ¥ 1,850",
+        amount: "¥ 1,850",
         status: "Completed",
         statusColor: "text-[#006e1c]",
         border: true,
@@ -52,7 +52,7 @@ const ACTIVITY_GROUPS: ActivityGroup[] = [
         iconBg: "bg-[#944700]/10",
         title: "Blue Bottle Coffee",
         subtitle: "Dining • 8:15 AM",
-        amount: "- ¥ 680",
+        amount: "¥ 680",
         status: "Completed",
         statusColor: "text-[#006e1c]",
         border: true,
@@ -69,7 +69,7 @@ const ACTIVITY_GROUPS: ActivityGroup[] = [
         iconBg: "bg-[#944700]/10",
         title: "Blue Ribbon Brasserie",
         subtitle: "Dining • 8:30 PM",
-        amount: "- ¥ 8,250",
+        amount: "¥ 8,250",
         status: "Pending",
         statusColor: "text-[#944700]",
         border: true,
@@ -81,7 +81,7 @@ const ACTIVITY_GROUPS: ActivityGroup[] = [
         iconBg: "bg-[#006e1c]/10",
         title: "Whole Foods Market",
         subtitle: "Groceries • 5:10 PM",
-        amount: "- ¥ 4,320",
+        amount: "¥ 4,320",
         status: "Completed",
         statusColor: "text-[#006e1c]",
         border: false,
@@ -90,47 +90,42 @@ const ACTIVITY_GROUPS: ActivityGroup[] = [
   },
 ];
 
-const RecentActivity: React.FC = () => (
+const History: React.FC = () => (
   <section className="space-y-6">
-    <div className="flex justify-between items-center px-6">
+    {/* <div className="flex justify-between items-center px-6">
       <h3 className="text-xl font-bold text-[#191c1e]">Recent Activity</h3>
       <button className="text-[#005dac] text-sm font-bold px-4 py-1.5 bg-[#005dac]/10 rounded-full">
         View History
       </button>
-    </div>
+    </div> */}
 
     <div className="space-y-6">
       {ACTIVITY_GROUPS.map((group) => (
-        <div key={group.date} className="space-y-2">
+        <div key={group.date} className="space-y-3">
           {/* Date Header */}
           <h4 className="text-[11px] py-1 tracking-widest text-[#414752]/70 pl-4 bg-[#e6e8eb] border-y border-[#c1c6d4]">
             {group.date}
           </h4>
 
           {/* Items */}
-          <div className="space-y-1 px-6">
+          <div className="space-y-1 px-4">
             {group.items.map((item) => (
               <div
                 key={item.id}
-                className={`flex items-center gap-4 py-3 ${
+                className={`flex items-center gap-4 py-1 ${
                   item.border ? "border-b border-[#c1c6d4]/10" : ""
                 }`}
               >
                 <div
-                  className={`w-10 h-10 flex items-center justify-center rounded-md ${item.iconBg} ${item.iconColor}`}
+                  className={`w-9 h-9 flex items-center justify-center rounded-md ${item.iconBg} ${item.iconColor}`}
                 >
-                  <Icon name={item.icon} className="text-2xl" />
+                  <Icon name={item.icon} className="text-xl" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="font-bold text-[#191c1e] text-sm truncate">{item.title}</p>
+                  <p className=" text-[#191c1e] text-sm truncate">{item.title}</p>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="font-black text-[#191c1e]">{item.amount}</p>
-                  <p
-                    className={`text-[10px] font-bold uppercase tracking-widest ${item.statusColor}`}
-                  >
-                    {item.status}
-                  </p>
+                  <p className=" text-[#191c1e]">{item.amount}</p>
                 </div>
               </div>
             ))}
@@ -141,4 +136,4 @@ const RecentActivity: React.FC = () => (
   </section>
 );
 
-export default RecentActivity;
+export default History;

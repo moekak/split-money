@@ -1,7 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ROUTES } from "@/common/constants/routes";
-import RecentActivity from "@/mobile/pages/personal/RecentActivity";
+import History from "@/mobile/components/History";
+import BottomNavBar from "@/mobile/components/ui/BottomNavBar";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -278,26 +279,6 @@ const FAB: React.FC = () => (
 );
 
 // ---------------------------------------------------------------------------
-// Bottom Nav Bar
-// ---------------------------------------------------------------------------
-const BottomNavBar: React.FC = () => (
-  <nav className="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/90 backdrop-blur-md border-t border-[#c1c6d4]/10 shadow-[0_-8px_24px_rgba(0,0,0,0.06)] rounded-t-3xl">
-    {NAV_ITEMS.map((item) => (
-      <Link
-        key={item.label}
-        to={item.route}
-        className={`flex flex-col items-center justify-center px-5 py-1 rounded-2xl active:scale-90 duration-150 transition-all ${
-          item.active ? "bg-[#005dac]/10 text-[#005dac]" : "text-slate-500 hover:text-[#005dac]"
-        }`}
-      >
-        <Icon name={item.icon} filled={item.active ?? false} />
-        <span className="text-[10px] font-bold uppercase tracking-wider mt-1">{item.label}</span>
-      </Link>
-    ))}
-  </nav>
-);
-
-// ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
 const Dashboard: React.FC = () => (
@@ -307,7 +288,7 @@ const Dashboard: React.FC = () => (
       <BalanceSummarySection />
       <SpendingCategorySection />
       <BudgetUtilizationSection />
-      <RecentActivity />
+      <History />
     </main>
     <FAB />
     <BottomNavBar />

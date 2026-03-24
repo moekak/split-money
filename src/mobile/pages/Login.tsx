@@ -5,7 +5,7 @@ import { IoMail } from "react-icons/io5";
 
 import { Link } from "react-router-dom";
 import { ROUTES } from "@/common/constants/routes";
-import InputField from "@/mobile/components/InputField";
+import InputField from "@/mobile/components/ui/form/InputField";
 import Divider from "@/mobile/components/ui/Divider";
 import GoogleButton from "@/mobile/components/ui/button/GoogleButton";
 

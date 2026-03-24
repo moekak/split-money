@@ -6,6 +6,7 @@ export const ROUTES = {
   PERSONAL: {
     DASHBOARD: "/personal/dashboard",
     TRANSACTIONS: "/personal/transaction",
+    ADDEXPENSE: "/personal/add/expense",
   },
   SHARED: {
     DASHBOARD: "/shared",
